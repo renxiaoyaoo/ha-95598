@@ -20,6 +20,11 @@ services:
     security_opt:
       - no-new-privileges:true
     pids_limit: 256
+    # Resource limits keep fetch/captcha retries from starving the host.
+    # Tune per host via HA_95598_CPUS / HA_95598_MEM_LIMIT in .env.
+    cpus: ${HA_95598_CPUS:-2.0}
+    mem_limit: ${HA_95598_MEM_LIMIT:-2g}
+    memswap_limit: ${HA_95598_MEM_LIMIT:-2g}
     tmpfs:
       - /tmp:size=512m,mode=1777
     logging:
