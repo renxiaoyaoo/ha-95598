@@ -1,4 +1,5 @@
 import argparse
+import os
 import shutil
 import sqlite3
 from bisect import bisect_right
@@ -12,7 +13,7 @@ from scripts.support.credentials import mask_user_id
 
 
 DEFAULT_SOURCE_DB = Path("data/homeassistant.db")
-DEFAULT_HA_DB = Path("/home/pi/apps/services/ha/config/home-assistant_v2.db")
+DEFAULT_HA_DB = Path(os.environ.get("HA_RECORDER_DB_PATH", "/ha-config/home-assistant_v2.db"))
 
 
 @dataclass(frozen=True)
